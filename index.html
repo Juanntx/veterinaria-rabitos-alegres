@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RABITOS ALEGRES</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Orbitron', sans-serif; }
+
+    /* ============================
+       FONDO NEGRO → CIELO
+       ============================ */
+    body {
+      background: linear-gradient(
+        180deg,
+        #000000 0%,
+        #111111 10%,
+        #87cefa 60%,
+        #b0e2ff 100%
+      );
+      background-size: 100% 100%;
+      color:#000;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      overflow-x:hidden;
+    }
+
+    body::before {
+      content:"";
+      position:fixed;
+      width:200%; height:200%;
+      background:radial-gradient(circle, rgba(255,255,255,0.18) 2px, transparent 3px);
+      background-size:60px 60px;
+      animation:moverParticulas 15s linear infinite;
+      z-index:-1;
+    }
+
+    @keyframes moverParticulas {
+      from{transform:translate(0,0);}
+      to{transform:translate(-60px,-60px);}
+    }
+
+    /* ============================
+       SPLASH
+       ============================ */
+    #splash {
+      position:fixed; top:0; left:0; width:100%; height:100%;
+      display:flex; justify-content:center; align-items:center;
+      background:#000;
+      z-index:1000;
+    }
+
+    /* TEXTO MULTICOLOR */
+    .multicolor {
+      background:linear-gradient(90deg,#ff00ff,#00ffff,#ff9900,#00ff00);
+      background-size:400% 400%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:textoAnimado 3s infinite linear;
+    }
+
+    #splash h1 {
+      font-size:3.2rem;
+    }
+
+    @keyframes textoAnimado {
+      0%{background-position:0% 50%;}
+      100%{background-position:100% 50%;}
+    }
+
+    /* ============================
+       HEADER
+       ============================ */
+    header {
+      display:flex; justify-content:center; align-items:center;
+      padding:1rem 2rem;
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(10px);
+    }
+
+    header h2 { 
+      font-size:1.8rem; 
+      text-shadow:0 0 10px #000;
+    }
+
+    /* ============================
+       CONTENIDO
+       ============================ */
+    .contenido {
+      text-align:center;
+      padding:5rem 2rem;
+      animation:aparecer 2s ease;
+      flex:1;
+      display:none;
+      color:#ffffff;
+      text-shadow:0 0 10px #000;
+    }
+
+    @keyframes aparecer {
+      from{opacity:0; transform:translateY(20px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .contenido h3 {
+      font-size:2.6rem;
+      margin-bottom:1rem;
+    }
+
+    .contenido p {
+      font-size:1.3rem; max-width:700px; margin:0 auto;
+      line-height:1.6;
+    }
+
+    .img-futurista {
+      width:150px; margin:2rem auto; display:block;
+      filter:drop-shadow(0 0 25px #000);
+      animation:flotar 3s ease-in-out infinite;
+    }
+
+    @keyframes flotar {
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-15px);}
+    }
+
+    .btn-futurista {
+      display:inline-block; margin-top:1.5rem;
+      padding:0.9rem 2rem;
+      font-size:1.2rem; color:#000;
+      text-decoration:none;
+      border:2px solid #fff;
+      border-radius:30px;
+      background:#ffffff;
+      transition:0.3s;
+    }
+
+    .btn-futurista:hover { 
+      box-shadow:0 0 25px #fff;
+    }
+
+    /* NAV */
+    nav {
+      display:flex; justify-content:center; gap:2rem;
+      padding:1rem;
+      display:none;
+      background:rgba(255,255,255,0.3);
+      backdrop-filter:blur(10px);
+    }
+
+    nav a {
+      text-decoration:none; 
+      color:#000;
+      font-weight:bold; 
+      font-size:1.2rem;
+    }
+
+    /* LOGIN/REGISTRO */
+    .auth-container {
+      display:none;
+      position:fixed; top:50%; left:50%;
+      transform:translate(-50%, -50%);
+      width:50%; min-width:380px;
+      background: rgba(255,255,255,0.85);
+      border-radius:18px;
+      box-shadow:0 0 25px rgba(0,0,0,0.4);
+      padding:2rem;
+      text-align:center; 
+      z-index:2000;
+      color:#000;
+    }
+
+    .auth-container input {
+      width:90%; padding:0.7rem; margin:0.6rem auto;
+      border-radius:10px; border:1px solid #aaa;
+    }
+
+    .auth-container button {
+      width:90%; margin-top:1rem; padding:0.8rem;
+      border-radius:10px; border:none;
+      background:#87cefa;
+      color:#000;
+      font-weight:bold; cursor:pointer;
+      box-shadow:0 0 10px #9fd8ff;
+    }
+
+    /* ===== RESPONSIVO GLOBAL ===== */
+    @media (max-width:1024px) {
+      #splash h1 { font-size:2.6rem; }
+      .auth-container { width:70%; min-width:320px; padding:1.5rem; }
+      .contenido { padding:3.5rem 1.5rem; }
+      .contenido h3 { font-size:2.2rem; }
+      .img-futurista { width:120px; }
+      .btn-futurista { padding:0.8rem 1.5rem; font-size:1.05rem; }
+      nav a { font-size:1rem; }
+    }
+
+    @media (max-width:768px) {
+      #splash h1 { font-size:2.2rem; }
+      header { padding:0.6rem 1rem; }
+      .auth-container { width:85%; min-width:280px; }
+      .auth-container input { width:95%; }
+      .contenido { padding:2.5rem 1rem; }
+      .contenido h3 { font-size:1.9rem; }
+      .img-futurista { width:110px; }
+      .btn-futurista { display:block; width:80%; margin:1rem auto; }
+      nav { flex-direction:row; gap:1rem; padding:0.6rem; }
+    }
+
+    @media (max-width:480px) {
+      #splash { align-items:center; }
+      #splash h1 { font-size:1.8rem; padding:0 1rem; text-align:center; }
+      .auth-container { width:92%; min-width:220px; padding:1rem; }
+      .auth-container input { width:100%; padding:0.6rem; }
+      .auth-container button { width:100%; padding:0.7rem; }
+      .contenido { padding:1.5rem 0.75rem; }
+      .contenido h3 { font-size:1.5rem; }
+      .img-futurista { width:90px; }
+      .btn-futurista { width:90%; padding:0.7rem; font-size:1rem; }
+      nav { flex-direction:column; gap:0.5rem; padding:0.5rem; }
+      nav a { font-size:0.95rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SPLASH MULTICOLOR -->
+  <div id="splash">
+    <h1 class="multicolor">RABITOS ALEGRES</h1>
+  </div>
+
+  <!-- LOGIN Y REGISTRO -->
+  <div class="auth-container" id="authContainer">
+    <h2>Bienvenido</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre completo">
+    <input type="email" id="email" placeholder="Correo">
+    <input type="password" id="pass" placeholder="Contraseña">
+
+    <hr style="margin: 1rem 0; opacity:0.3;">
+
+    <input type="text" id="login-nombre" placeholder="Nombre (Login)">
+    <input type="password" id="login-pass" placeholder="Contraseña (Login)">
+
+    <button onclick="registrar()">Registrar</button>
+    <button onclick="login()">Entrar</button>
+  </div>
+
+  <div class="contenido">
+    <h3 class="multicolor">Bienvenido a Veterinaria Rabitos Alegres</h3>
+    <p>Cuidado profesional, moderno y con tecnología avanzada para tus mascotas.</p>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="img-futurista">
+
+    <a href="agendador-citas.html" class="btn-futurista">Agendar Cita</a>
+  </div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="servicios-veterinaria.html">Servicios</a>
+    <a href="Preguntas-ia.html">Preguntas IA</a>
+    <a href="PagosQR.html">Pagos QR</a>
+    <a href="#" onclick="cerrarSesion(); return false;" style="color:#ff4444;">Cerrar sesión</a>
+  </nav>
+
+  <script>
+    // Verificar si el usuario ya está logueado
+    const clienteActual = localStorage.getItem("clienteActual");
+    
+    if(clienteActual) {
+      // Si ya está logueado, ocultar todo excepto contenido principal
+      document.getElementById('splash').style.display='none';
+      document.getElementById('authContainer').style.display='none';
+      document.querySelector('.contenido').style.display='block';
+      document.querySelector('nav').style.display='flex';
+    } else {
+      // Si no está logueado, mostrar splash primero (3 segundos)
+      setTimeout(()=>{
+        document.getElementById('splash').style.display='none';
+        document.getElementById('authContainer').style.display='block';
+      },3000);
+    }
+
+    function registrar(){
+      const nombre=document.getElementById('nombre').value;
+      const email=document.getElementById('email').value;
+      const pass=document.getElementById('pass').value;
+
+      if(!nombre||!email||!pass){
+        alert("Completa todos los campos");
+        return;
+      }
+
+      let clientes=JSON.parse(localStorage.getItem("clientes")||"[]");
+
+      if(clientes.find(c=>c.email===email)){
+        alert("Este correo ya está registrado");
+        return;
+      }
+
+      clientes.push({nombre,email,pass});
+      localStorage.setItem("clientes",JSON.stringify(clientes));
+      
+      // Guardar cliente actual después de registrar
+      localStorage.setItem("clienteActual", JSON.stringify({nombre,email}));
+      // Marcar rol de usuario
+      localStorage.setItem("rol", "cliente");
+
+      alert("Registro exitoso :)");
+      mostrarMain();
+    }
+
+    function login(){
+      const nombre=document.getElementById('login-nombre').value;
+      const pass=document.getElementById('login-pass').value;
+
+      let clientes=JSON.parse(localStorage.getItem("clientes")||"[]");
+      const cliente=clientes.find(c=>c.nombre===nombre && c.pass===pass);
+
+      if(cliente){
+        alert("Bienvenido "+cliente.nombre);
+        // Guardar cliente actual en localStorage
+        localStorage.setItem("clienteActual", JSON.stringify(cliente));
+        // Marcar rol de usuario
+        localStorage.setItem("rol", "cliente");
+        mostrarMain();
+      } else {
+        alert("Datos incorrectos");
+      }
+    }
+
+    function mostrarMain(){
+      document.getElementById('authContainer').style.display='none';
+      document.querySelector('.contenido').style.display='block';
+      document.querySelector('nav').style.display='flex';
+    }
+
+    function cerrarSesion(){
+      localStorage.removeItem("clienteActual");
+      localStorage.removeItem("rol");
+      location.reload();
+    }
+  </script>
+
+</body>
+</html>

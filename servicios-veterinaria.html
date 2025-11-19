@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veterinaria Rabitos Alegres – Servicios</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial, sans-serif;
+  background:#f4f9ff;
+  color:#222;
+}
+
+header {
+  background:#0a6cff;
+  padding:15px 20px;
+  color:#fff;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+
+header h1 { font-size:22px; margin:0; }
+
+.container {
+  max-width:1100px;
+  margin:30px auto;
+  padding:10px;
+}
+
+.services {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+.card {
+  background:white;
+  border-radius:12px;
+  padding:12px;
+  box-shadow:0 3px 8px rgba(0,0,0,0.1);
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.card:hover {
+  transform:scale(1.02);
+}
+
+.card img {
+  width:100%;
+  height:150px;
+  border-radius:10px;
+  object-fit:cover;
+}
+
+.card h3 {
+  margin:10px 0 5px 0;
+  color:#0a6cff;
+}
+
+/* Modal */
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.modal-content {
+  background:white;
+  padding:20px;
+  border-radius:10px;
+  width:90%;
+  max-width:450px;
+}
+
+.close {
+  float:right;
+  cursor:pointer;
+  font-size:22px;
+  font-weight:bold;
+}
+
+button {
+  padding:10px 15px;
+  background:#0a6cff;
+  color:white;
+  border:none;
+  cursor:pointer;
+  border-radius:8px;
+  margin-top:10px;
+  width:100%;
+  font-size:15px;
+}
+
+select {
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-top:8px;
+}
+
+/* ===== BOTÓN FLOTANTE FUTURISTA ===== */
+#btnCarrito {
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:linear-gradient(45deg,#05dbeb,#fdfdfd,#0929e0);
+  color:#000;
+  padding:18px 22px;
+  border-radius:50px;
+  font-size:20px;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow:0 0 20px #00ffff, 0 0 40px #ff00ff, 0 0 60px #00ff99;
+  animation:brillo 2s infinite alternate;
+  z-index:1000;
+}
+
+#btnCarrito:hover {
+  transform:scale(1.1);
+  box-shadow:0 0 25px #00ffff, 0 0 50px #ff00ff, 0 0 75px #00ff99;
+}
+
+@keyframes brillo {
+  0% { box-shadow:0 0 15px #00ffff,0 0 30px #ff00ff,0 0 45px #00ff99; }
+  100% { box-shadow:0 0 25px #00ffff,0 0 50px #ff00ff,0 0 75px #00ff99; }
+}
+
+/* ===== BOTÓN LIMPIAR CARRITO ===== */
+#btnLimpiar {
+  position:fixed;
+  bottom:110px;
+  right:25px;
+  background:linear-gradient(45deg,#ff4444,#ff6666);
+  color:#fff;
+  padding:8px 10px;
+  border-radius:50px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:bold;
+  box-shadow:0 0 15px #ff4444, 0 0 30px #ff6666;
+  animation:brilloRojo 2s infinite alternate;
+  z-index:1000;
+  border:none;
+  width:45px;
+  height:45px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#btnLimpiar:hover {
+  transform:scale(1.1);
+  box-shadow:0 0 20px #ff4444, 0 0 40px #ff6666;
+}
+
+@keyframes brilloRojo {
+  0% { box-shadow:0 0 15px #ff4444,0 0 30px #ff6666; }
+  100% { box-shadow:0 0 20px #ff4444,0 0 40px #ff6666; }
+}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:768px){
+  .services {
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  }
+  
+  header h1 { font-size:18px; }
+  
+  #btnCarrito {
+    padding:14px 16px;
+    font-size:16px;
+    bottom:15px;
+    right:15px;
+  }
+  
+  #btnLimpiar {
+    bottom:75px;
+    right:15px;
+  }
+  
+  .modal-content {
+    width:95%;
+    max-width:90%;
+    padding:15px;
+  }
+}
+
+@media(max-width:480px){
+  .services {
+    grid-template-columns:1fr;
+  }
+  
+  header {
+    padding:10px 15px;
+  }
+  
+  header h1 { font-size:16px; }
+  
+  .container {
+    margin:15px auto;
+    padding:8px;
+  }
+  
+  .card {
+    padding:10px;
+  }
+  
+  .card img {
+    height:120px;
+  }
+  
+  #btnCarrito {
+    padding:12px 14px;
+    font-size:14px;
+    bottom:12px;
+    right:12px;
+  }
+  
+  #btnLimpiar {
+    bottom:70px;
+    right:12px;
+  }
+  
+  .modal-content {
+    width:95%;
+    padding:12px;
+  }
+  
+  button {
+    padding:8px 12px;
+    font-size:14px;
+  }
+  
+  select {
+    padding:8px;
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Veterinaria Rabitos Alegres</h1>
+</header>
+
+<div class="container">
+  <p>Selecciona un servicio para ver detalles, vacunas, animales y horarios.</p>
+  <div class="services" id="services"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" id="cerrar">&times;</span>
+    <h2 id="titulo"></h2>
+    <p id="descripcion"></p>
+
+    <label><b>Tipo de animal:</b></label>
+    <select id="animalSelect">
+      <option value="Perro">Perro</option>
+      <option value="Gato">Gato</option>
+      <option value="Conejo">Conejo</option>
+      <option value="Ave">Ave</option>
+      <option value="Reptil">Reptil</option>
+    </select>
+
+    <label><b>Vacuna:</b></label>
+    <select id="vacunaSelect"></select>
+
+    <label><b>Horario disponible:</b></label>
+    <select id="horarioSelect">
+      <option>08:00 - 09:00</option>
+      <option>09:00 - 10:00</option>
+      <option>10:00 - 11:00</option>
+      <option>14:00 - 15:00</option>
+      <option>15:00 - 16:00</option>
+    </select>
+
+    <button id="agregar">Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- BOTÓN LIMPIAR CARRITO -->
+<button id="btnLimpiar">🗑️</button>
+
+<!-- BOTÓN FLOTANTE CARRITO -->
+<div id="btnCarrito">🛒 Carrito</div>
+
+<script>
+// Servicios disponibles
+let servicios = [
+  {id:1, nombre:"Consulta general", desc:"Revisión clínica completa para cualquier animal.", img:"https://cloudfront-us-east-1.images.arcpublishing.com/infobae/L6GI2ZSXFZGADESR57UO666ZE4.jpg", vacunas:["No requiere"], precio:350},
+  {id:2, nombre:"Vacunación", desc:"Vacunas oficiales según normativa veterinaria de Bolivia.", img:"https://www.zooplus.es/magazine/wp-content/uploads/2019/02/vacunas-para-perros-768x512.webp", vacunas:["Antirrábica","Parvovirus","Moquillo","Hepatitis","Leptospirosis","Coronavirus Canino","Puppy DP","Triple Felina","Leucemia Felina"], precio:490},
+  {id:3, nombre:"Emergencias", desc:"Atención inmediata para casos críticos.", img:"https://inforama.com.ar/wp-content/uploads/2024/05/Veterinario-gratuito-Clinica-Veterinaria-de-baixo-custo-03.jpg", vacunas:["No requiere"], precio:700},
+  {id:4, nombre:"Cirugía menor", desc:"Procedimientos quirúrgicos simples con anestesia.", img:"https://images.ctfassets.net/denf86kkcx7r/5O20xRkP4ICjnSqkX8zr5z/25e2f3f24f2bafe01dee49ae54bacc99/precio_cirugi_a_canina_-_image_2.jpg?fit=fill&w=1024&q=80", vacunas:["No requiere"], precio:1050},
+  {id:5, nombre:"Cirugía mayor", desc:"Operaciones completas y complejas.", img:"https://clinicaveterinariaproxem.com/wp-content/uploads/2022/07/anestesista-veterinaria-para-cirugia-veterinaria-las-palmas-1-1.jpg", vacunas:["No requiere"], precio:2100},
+  {id:6, nombre:"Desparasitación", desc:"Control interno y externo de parásitos.", img:"https://caracol.com.co/resizer/v2/N43KPVBCSREFLKN6JH3VBASA6Q.png?auth=9a7af986ac6b9b70beb5985d60f3591a5a1118328c8a2ff54357f762a350da60&width=650&height=488&quality=70&smart=true", vacunas:["Desparasitante interno","Desparasitante externo"], precio:280}
+];
+
+// Render de servicios
+const cont = document.getElementById("services");
+function renderServicios() {
+  cont.innerHTML = "";
+  servicios.forEach(s => {
+    cont.innerHTML += `
+      <div class="card" onclick="abrir(${s.id})">
+        <img src="${s.img}">
+        <h3>${s.nombre}</h3>
+        <p>${s.desc}</p>
+        <p><b>Precio:</b> Bs.${s.precio}</p>
+      </div>
+    `;
+  });
+}
+renderServicios();
+
+// Modal
+let modal = document.getElementById("modal");
+let actual = null;
+
+function abrir(id){
+  modal.style.display="flex";
+  actual = servicios.find(x => x.id===id);
+  document.getElementById("titulo").textContent = actual.nombre;
+  document.getElementById("descripcion").textContent = actual.desc;
+
+  let vacunaSelect = document.getElementById("vacunaSelect");
+  vacunaSelect.innerHTML = "";
+  actual.vacunas.forEach(v=>{
+    vacunaSelect.innerHTML += `<option>${v}</option>`;
+  });
+}
+
+// Cerrar modal
+document.getElementById("cerrar").onclick = ()=>{ modal.style.display="none"; };
+
+// Carrito
+let carrito = JSON.parse(localStorage.getItem("carritoVet")) || [];
+
+function actualizarContador(){ /* contador flotante */
+  document.getElementById("btnCarrito").textContent = `🛒 Carrito (Bs.${calcularTotal()})`;
+}
+function calcularTotal(){
+  return carrito.reduce((acc, item)=>acc+item.precio,0);
+}
+actualizarContador();
+
+document.getElementById("agregar").onclick = ()=>{
+  let animal = document.getElementById("animalSelect").value;
+  let vacuna = document.getElementById("vacunaSelect").value;
+  let hora = document.getElementById("horarioSelect").value;
+
+  carrito.push({
+    servicio: actual.nombre,
+    animal: animal,
+    vacuna: vacuna,
+    hora: hora,
+    precio: actual.precio
+  });
+
+  localStorage.setItem("carritoVet", JSON.stringify(carrito));
+  actualizarContador();
+  modal.style.display="none";
+  alert("Agregado al carrito ✔");
+};
+
+// Redirigir a pagos QR con monto
+document.getElementById("btnCarrito").onclick = ()=>{
+  if(carrito.length === 0){
+    alert("El carrito está vacío");
+    return;
+  }
+  const total = calcularTotal();
+  window.location.href=`PagosQR.html?monto=${total}`;
+};
+
+// Limpiar carrito
+document.getElementById("btnLimpiar").onclick = ()=>{
+  if(carrito.length === 0){
+    alert("El carrito ya está vacío");
+    return;
+  }
+  if(confirm("¿Estás seguro de que deseas vaciar el carrito?")){
+    carrito = [];
+    localStorage.removeItem("carritoVet");
+    actualizarContador();
+    alert("Carrito vaciado ✔");
+  }
+};
+</script>
+
+</body>
+</html>

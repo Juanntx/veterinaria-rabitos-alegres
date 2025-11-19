@@ -1,0 +1,10 @@
+body{font-family: Arial, Helvetica, sans-serif;margin:0;padding:0;background:#f4f6f8;color:#222}
+header{background:#0066cc;color:#fff;padding:18px;text-align:center}
+main{padding:20px;max-width:1000px;margin:20px auto;background:#fff;border-radius:8px}
+.service{border-bottom:1px solid #eee;padding:10px 0}
+#chat-box{border:1px solid #ddd;padding:10px;border-radius:8px}
+.msg.user{text-align:right;background:#e6f0ff;padding:8px;border-radius:8px;margin:6px 0}
+.msg.bot{text-align:left;background:#f0f0f0;padding:8px;border-radius:8px;margin:6px 0}
+aside{position:fixed;left:0;top:0;height:100%;width:220px;background:#0b5394;color:#fff;padding:20px}
+main#main-area{margin-left:240px;padding:20px}
+button{cursor:pointer}

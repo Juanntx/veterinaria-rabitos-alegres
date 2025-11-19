@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos QR - Rabitos Alegres</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Orbitron', sans-serif; }
+    body {
+      background: linear-gradient(135deg,#0f0f0f,#1a1a2e,#16213e);
+      background-size:400% 400%;
+      animation:fondoAnimado 12s infinite alternate;
+      color:#fff;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+    @keyframes fondoAnimado{0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+    body::before{
+      content:"";position:fixed;width:200%;height:200%;
+      background:radial-gradient(circle,rgba(0,255,255,0.3)2px,transparent 3px);
+      background-size:50px 50px;
+      animation:moverParticulas 15s linear infinite;
+      z-index:-1;
+    }
+    @keyframes moverParticulas{from{transform:translate(0,0);}to{transform:translate(-50px,-50px);}}
+
+    header{
+      width:100%; padding:1rem 2rem; background:rgba(255,255,255,0.05); 
+      backdrop-filter:blur(10px); text-align:center; margin-bottom:2rem;
+    }
+    .multicolor {
+      background:linear-gradient(90deg,#ff00ff,#00ffff,#ff9900,#00ff00);
+      background-size:400% 400%;
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+      animation:textoAnimado 3s infinite linear;
+    }
+    @keyframes textoAnimado {
+      0%{background-position:0% 50%;}
+      100%{background-position:100% 50%;}
+    }
+    header h2{font-size:2rem; text-shadow:0 0 10px #00ffff;}
+    
+    .pagos-container{background:rgba(0,0,0,0.85); padding:2rem; border-radius:20px; box-shadow:0 0 25px #00ffff; width:90%; max-width:700px; text-align:center;}
+    .pagos-container h3{color:#00ffff; margin-bottom:1rem;}
+    .qr-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.5rem; margin-bottom:1.5rem;}
+    .qr-item{background:#000; padding:1rem; border-radius:15px; box-shadow:0 0 15px #00ffff; transition:0.3s;}
+    .qr-item:hover{transform:scale(1.05);}
+    .qr-item img{width:100%; border-radius:10px; margin-bottom:0.5rem;}
+    .qr-item button{padding:0.5rem 1rem; border:none; border-radius:10px; cursor:pointer; font-weight:bold; background:#00ffff; color:#000; transition:0.3s;}
+    .qr-item button:hover{background:#ff00ff; color:#fff;}
+
+    #qrGeneradoBox{
+      display:none;
+      background:#fff;
+      padding:20px;
+      border-radius:15px;
+      box-shadow:0 0 15px rgba(0,0,0,0.3);
+      margin-top:20px;
+      text-align:center;
+      color:#000;
+    }
+
+    .historial{margin-top:2rem; text-align:left;}
+    .historial h4{color:#00ffff; margin-bottom:0.5rem;}
+    .historial ul{list-style:none;}
+    .historial li{background:#111; padding:0.5rem 1rem; border-radius:10px; margin-bottom:0.5rem;}
+
+    nav{display:flex; justify-content:center; gap:2rem; padding:1rem; background:rgba(255,255,255,0.05); backdrop-filter:blur(10px);}
+    nav a{color:#00ffff; text-decoration:none; font-weight:bold; transition:0.3s;}
+    nav a:hover{color:#ff00ff;}
+
+    @media(max-width:768px){ .qr-list{grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h2 class="multicolor">Pagos QR - Rabitos Alegres</h2>
+  </header>
+
+  <div class="pagos-container" id="pagosContainer">
+    <h3 class="multicolor">Elige tu método de pago</h3>
+    <div class="qr-list">
+      <div class="qr-item">
+        <img src="https://play-lh.googleusercontent.com/Ax54cz7DHePUaDn_5_mo_2s34WpgsdAhVB0ZrGA7pp-1htEuSfMbuia3TndzJ-FRmKVE=w600-h300-pc0xffffff-pd" alt="Yape">
+        <button onclick="generarQR('Yape')">Generar QR</button>
+      </div>
+      <div class="qr-item">
+        <img src="https://play-lh.googleusercontent.com/1wjXwLJC2USy9mVXfhoBMS0eBsFS_5QVT4IIQVxhlOz4YoHff4k-3yRLqT0vGU74Zg=w600-h300-pc0xffffff-pd" alt="Tigo Money">
+        <button onclick="generarQR('Tigo Money')">Generar QR</button>
+      </div>
+      <div class="qr-item">
+        <img src="https://play-lh.googleusercontent.com/EDhozWhNCLv4mf_lSQxEaOkAYPTwx4Y-R28PQEqnYi-CNxH5aE316KKpulJQU5LXVilZ=w600-h300-pc0xffffff-pd" alt="Billetera BNB">
+        <button onclick="generarQR('Billetera BNB')">Generar QR</button>
+      </div>
+    </div>
+
+    <div id="qrGeneradoBox">
+      <h3 class="multicolor">Código QR Generado</h3>
+      <canvas id="qrCanvas" style="width:200px; height:200px; margin:10px auto;"></canvas>
+      <p id="qrTexto" style="margin-top:10px; font-size:14px;"></p>
+    </div>
+
+    <div class="historial">
+      <h4>Historial de pagos:</h4>
+      <ul id="historialPagos"></ul>
+    </div>
+  </div>
+
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="servicios-veterinaria.html">Servicios</a>
+    <a href="Preguntas-ia.html">Preguntas IA</a>
+    <a href="agendador-citas.html">agendador citas</a>
+  </nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+  <script>
+    // Bloquear acceso admin
+    const rol = localStorage.getItem("rol");
+    if(rol !== "cliente"){
+      alert("Solo los clientes pueden acceder a esta sección.");
+      window.location = "index.html";
+    }
+
+    // Obtener monto del carrito desde URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const montoCarrito = urlParams.get("monto") || "0";
+
+    // Cargar historial
+    const clienteActual = JSON.parse(localStorage.getItem("clienteActual")||"{}");
+    const historialUL = document.getElementById("historialPagos");
+    const historial = clienteActual.historial || [];
+    historial.forEach(h=>{
+      const li = document.createElement("li");
+      li.textContent = h;
+      historialUL.appendChild(li);
+    });
+
+    function generarQR(metodo){
+      const fecha = new Date().toLocaleString();
+      const payload = `Método: ${metodo}\nCliente: ${clienteActual.nombre || "Desconocido"}\nMonto: Bs.${montoCarrito}\nFecha: ${fecha}`;
+
+      // Mostrar QR
+      document.getElementById("qrGeneradoBox").style.display = "block";
+      document.getElementById("qrTexto").textContent = payload;
+
+      const qr = new QRious({
+        element: document.getElementById("qrCanvas"),
+        size: 200,
+        value: payload
+      });
+
+      // Guardar en historial
+      const mensaje = `QR generado para ${metodo} por Bs.${montoCarrito} el ${fecha}`;
+      historial.push(mensaje);
+      localStorage.setItem("clienteActual", JSON.stringify({...clienteActual,historial}));
+
+      // Mostrar en lista
+      const li = document.createElement("li");
+      li.textContent = mensaje;
+      historialUL.appendChild(li);
+
+      alert("Código QR generado con éxito.");
+    }
+  </script>
+</body>
+</html>

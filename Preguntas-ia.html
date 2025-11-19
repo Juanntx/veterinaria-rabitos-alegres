@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preguntas IA - Veterinaria Rabitos Alegres</title>
+<style>
+/* Fuente futurista */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Orbitron', sans-serif; }
+
+body {
+  min-height:100vh;
+  background: linear-gradient(135deg,#0b1a3d,#1a2a5e);
+  background-size:400% 400%;
+  animation:fondoAnimado 20s infinite alternate;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding-bottom:2rem;
+  overflow-x:hidden;
+}
+
+/* Animación fondo */
+@keyframes fondoAnimado {
+  0% {background-position:0% 50%;}
+  100% {background-position:100% 50%;}
+}
+
+/* Partículas */
+body::before{
+  content:"";
+  position:fixed;
+  width:200%; height:200%;
+  background:radial-gradient(circle,rgba(255,255,255,0.15) 1px,transparent 2px);
+  background-size:50px 50px;
+  animation:moverParticulas 20s linear infinite;
+  z-index:-1;
+}
+@keyframes moverParticulas{
+  from{transform:translate(0,0);}
+  to{transform:translate(-50px,-50px);}
+}
+
+/* Contenedor central */
+.container{
+  max-width:900px;
+  width:90%;
+  margin-top:2rem;
+  text-align:center;
+  background: rgba(25,40,60,0.85);
+  padding:2rem;
+  border-radius:25px;
+  box-shadow:0 0 30px rgba(0,200,255,0.3);
+  backdrop-filter: blur(10px);
+}
+
+h1{
+  font-size:2.5rem;
+  background: linear-gradient(90deg,#ff00ff,#00ffff,#ff9900,#00ff00);
+  -webkit-background-clip:text;
+  background-clip:text; /* propiedad estándar añadida */
+  -webkit-text-fill-color:transparent;
+  animation:textoAnimado 4s linear infinite;
+  margin-bottom:1rem;
+}
+@keyframes textoAnimado{
+  0%{background-position:0% 50%;}
+  100%{background-position:100% 50%;}
+}
+
+p{
+  font-size:1.1rem;
+  color:#e0e0e0;
+  margin-bottom:2rem;
+}
+
+/* Chatbox */
+.chat-container{
+  background: rgba(255,255,255,0.05);
+  border-radius:20px;
+  padding:20px;
+  max-height:500px;
+  overflow-y:auto;
+  box-shadow:0 0 20px rgba(0,200,255,0.3);
+  margin-bottom:1rem;
+}
+.message{
+  display:flex;
+  margin-bottom:10px;
+  align-items:flex-start;
+}
+.message.user .text{
+  background:#00bfff;
+  color:#fff;
+  align-self:flex-end;
+  margin-left:auto;
+  text-align:right;
+}
+.message.ai .text{
+  background:#1e90ff;
+  color:#fff;
+  margin-right:auto;
+}
+.text{
+  padding:10px 15px;
+  border-radius:15px;
+  max-width:70%;
+  word-wrap:break-word;
+  font-size:0.95rem;
+}
+
+/* Input area */
+.input-area{
+  display:flex;
+  margin-top:15px;
+}
+input[type="text"]{
+  flex:1;
+  padding:10px 15px;
+  border-radius:15px 0 0 15px;
+  border:none;
+  font-size:1rem;
+  outline:none;
+}
+button.send{
+  padding:10px 20px;
+  border:none;
+  border-radius:0 15px 15px 0;
+  background: linear-gradient(45deg,#00bfff,#1e90ff);
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+  transition:0.3s;
+}
+button.send:hover{
+  transform:scale(1.05);
+  background:#00ffff;
+  color:#000;
+}
+
+/* Scroll */
+.chat-container::-webkit-scrollbar {
+  width:8px;
+}
+.chat-container::-webkit-scrollbar-thumb {
+  background:#00bfff;
+  border-radius:4px;
+}
+.chat-container::-webkit-scrollbar-track {
+  background:rgba(255,255,255,0.05);
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Preguntas IA - Rabitos Alegres 🐾</h1>
+  <p>Haz cualquier pregunta sobre el cuidado de tu mascota y nuestra IA responderá con consejos profesionales.</p>
+
+  <div class="chat-container" id="chatContainer"></div>
+
+  <div class="input-area">
+    <input type="text" id="userInput" placeholder="Escribe tu pregunta aquí...">
+    <button class="send" id="sendBtn">Enviar</button>
+  </div>
+</div>
+
+<script>
+// Variables
+const chatContainer = document.getElementById("chatContainer");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+
+// Función para agregar mensaje
+function addMessage(sender,text){
+  const div=document.createElement("div");
+  div.className="message "+sender;
+  div.innerHTML=`<div class="text">${text}</div>`;
+  chatContainer.appendChild(div);
+  chatContainer.scrollTop=chatContainer.scrollHeight;
+}
+
+// Respuesta IA simulada
+function getAIResponse(question){
+  question=question.toLowerCase();
+  if(question.includes("vacuna")) return "Recuerda que las vacunas son esenciales para la prevención de enfermedades. Cada especie tiene su calendario específico.";
+  if(question.includes("alimentación")||question.includes("comida")) return "Mantén una dieta balanceada según la especie y edad de tu mascota. Evita alimentos tóxicos como chocolate o uvas.";
+  if(question.includes("enfermedad")||question.includes("síntoma")) return "Si notas síntomas inusuales, agenda una consulta con nuestros veterinarios.";
+  if(question.includes("baño")||question.includes("higiene")) return "El baño y el aseo regular son importantes según el tipo de mascota y la raza.";
+  if(question.includes("cita")||question.includes("agendar")) return "Puedes agendar una cita usando la sección 'Agendar Cita' en nuestra web.";
+  return "Gracias por tu pregunta. Siempre recomendamos supervisión profesional para tu mascota.";
+}
+
+// Enviar pregunta usando el endpoint /api/chat (requiere OPENAI_API_KEY en .env)
+async function sendQuestion(){
+  const question = userInput.value.trim();
+  if(!question) return;
+  addMessage('user', question);
+  userInput.value = '';
+
+  // Prompt restringido: solo responder temas veterinarios
+  const systemPreface = "Eres un asistente experto en veterinaria. Responde únicamente preguntas relacionadas con el cuidado, salud, nutrición, vacunas, comportamiento y manejo de mascotas. Si la pregunta NO está relacionada con veterinaria, responde: 'Lo siento, solo respondo preguntas relacionadas con la salud y cuidado de mascotas.'";
+
+  addMessage('ai', 'Pensando...');
+  try{
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ system: systemPreface, message: question })
+    });
+    const data = await res.json();
+    // eliminar el último 'Pensando...' y mostrar respuesta real
+    const msgs = document.querySelectorAll('.message.ai');
+    if(msgs.length) msgs[msgs.length-1].remove();
+
+    if(!data.ok) {
+      addMessage('ai', 'Error al contactar al servicio IA: ' + (data.error||'desconocido'));
+      return;
+    }
+    addMessage('ai', data.answer || data.choices?.[0]?.message?.content || 'Sin respuesta');
+  }catch(err){
+    const msgs = document.querySelectorAll('.message.ai');
+    if(msgs.length) msgs[msgs.length-1].remove();
+    addMessage('ai', 'Error en la petición: ' + err.message);
+  }
+}
+
+sendBtn.onclick = sendQuestion;
+
+// Enviar con Enter
+userInput.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') sendQuestion(); });
+</script>
+</body>
+</html>

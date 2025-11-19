@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agendador de Citas - Rabitos Alegres</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Orbitron', sans-serif; }
+
+body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: radial-gradient(#0b3d91, #0b1a3d);
+  overflow:hidden;
+  color:#fff;
+}
+
+/* Animación de estrellas */
+body::before {
+  content:"";
+  position:fixed;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 2px);
+  background-size: 50px 50px;
+  animation: moverEstrellas 20s linear infinite;
+  z-index:-1;
+}
+
+@keyframes moverEstrellas {
+  from { transform:translate(0,0);}
+  to { transform:translate(-50px,-50px);}
+}
+
+header {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  text-align:center;
+  padding:1rem 0;
+  font-size:1.8rem;
+  font-weight:bold;
+  background: rgba(0,0,0,0.4);
+  text-shadow: 0 0 10px #00ffff;
+  z-index:1000;
+}
+
+.container {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(15px);
+  padding:2rem;
+  border-radius:20px;
+  box-shadow: 0 0 25px #00ffff;
+  width:90%;
+  max-width:500px;
+  margin-top:80px;
+}
+
+label {
+  display:block;
+  margin:1rem 0 0.5rem 0;
+  font-weight:bold;
+  color:#e0f7ff;
+  text-shadow:0 0 5px #00ffff;
+}
+
+input, select {
+  width:100%;
+  padding:0.7rem;
+  border-radius:10px;
+  border:none;
+  font-size:1rem;
+  margin-bottom:0.5rem;
+  outline:none;
+}
+
+button {
+  margin-top:1rem;
+  width:100%;
+  padding:0.8rem;
+  font-size:1.1rem;
+  font-weight:bold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  color:#000;
+  background: linear-gradient(45deg,#00ffff,#ff00ff,#00ff99);
+  box-shadow:0 0 15px #00ffff,0 0 30px #ff00ff;
+  transition:0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow:0 0 25px #00ffff,0 0 50px #ff00ff;
+}
+</style>
+</head>
+<body>
+
+<header>Agendador de Citas - Rabitos Alegres</header>
+
+<div class="container">
+  <label for="servicio">Selecciona el servicio:</label>
+  <select id="servicio"></select>
+
+  <label for="tipo">Tipo de mascota:</label>
+  <select id="tipo">
+    <option value="Perro">Perro</option>
+    <option value="Gato">Gato</option>
+    <option value="Conejo">Conejo</option>
+    <option value="Ave">Ave</option>
+    <option value="Reptil">Reptil</option>
+  </select>
+
+  <label for="fecha">Fecha de la cita:</label>
+  <input type="date" id="fecha">
+
+  <label for="hora">Hora de la cita:</label>
+  <select id="hora">
+    <option>08:00 - 09:00</option>
+    <option>09:00 - 10:00</option>
+    <option>10:00 - 11:00</option>
+    <option>11:00 - 12:00</option>
+    <option>14:00 - 15:00</option>
+    <option>15:00 - 16:00</option>
+  </select>
+
+  <button id="agendar">Agendar Cita</button>
+</div>
+
+<script>
+// Servicios y precios en Bs (Bolivia) según servicios-veterinaria.html
+const servicios = [
+  {id:1, nombre:"Consulta general", precio:50},
+  {id:2, nombre:"Vacunación", precio:70},
+  {id:3, nombre:"Emergencias", precio:100},
+  {id:4, nombre:"Cirugía menor", precio:150},
+  {id:5, nombre:"Cirugía mayor", precio:300},
+  {id:6, nombre:"Desparasitación", precio:40}
+];
+
+// Llenar select de servicios
+const selectServicio = document.getElementById('servicio');
+servicios.forEach(s=>{
+  const opt = document.createElement('option');
+  opt.value = s.id;
+  opt.textContent = `${s.nombre} (Bs ${s.precio})`;
+  selectServicio.appendChild(opt);
+});
+
+// Cargar citas anteriores
+let citas = JSON.parse(localStorage.getItem('citasVet')) || [];
+
+document.getElementById('agendar').onclick = ()=>{
+  const servicioId = parseInt(selectServicio.value);
+  const servicio = servicios.find(s=>s.id===servicioId);
+  const tipo = document.getElementById('tipo').value;
+  const fecha = document.getElementById('fecha').value;
+  const hora = document.getElementById('hora').value;
+
+  if(!fecha){
+    alert("Selecciona una fecha");
+    return;
+  }
+
+  const cita = {
+    servicio: servicio.nombre,
+    tipo: tipo,
+    fecha: fecha,
+    hora: hora,
+    precio: servicio.precio
+  };
+
+  citas.push(cita);
+  localStorage.setItem('citasVet', JSON.stringify(citas));
+
+  alert(`Cita agendada para ${tipo} en ${fecha} a las ${hora} ✔`);
+
+  // Guardar en carrito para pagosQR
+  localStorage.setItem('carritoVet', JSON.stringify(citas));
+
+  // Redirigir a PagosQR.html
+  window.location.href="PagosQR.html";
+};
+</script>
+
+</body>
+</html>
